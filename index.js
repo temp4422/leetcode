@@ -10637,3 +10637,33 @@ var middleNode = function (head) {
 // testFunction(middleNode).input(arrayToLinkedList([1, 2, 3, 4, 5])).output(arrayToLinkedList([3, 4, 5])) //?
 // prettier-ignore
 // testFunction(middleNode).input(arrayToLinkedList([1,2,3,4,5,6])).output(arrayToLinkedList([4,5,6])) //?
+
+// 938. Range Sum of BST, Easy
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {TreeNode} root
+ * @param {number} low
+ * @param {number} high
+ * @return {number}
+ */
+var rangeSumBST = function (root, low, high) {
+  let sum = 0
+  const stack = [root]
+  while (stack.length) {
+    const curr = stack.pop()
+    if (curr != null) {
+      if (curr.val >= low && curr.val <= high) sum += curr.val
+      stack.push(curr.left, curr.right)
+    }
+  }
+  return sum
+}
+// prettier-ignore
+// testFunction(rangeSumBST).input(arrayToBinaryTree([10,5,15,3,7,null,18]), 7, 15).output(32) //?

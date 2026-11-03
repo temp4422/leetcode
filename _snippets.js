@@ -53,3 +53,16 @@ const binarySearch = function (array, target) {
 // const item = 6
 // binarySearch(testArray, item)
 // #endregion
+
+// #region Graph traversal, Binary tree DFS
+const DFS = function (root) {
+  const stack = [root]
+  while (stack.length) {
+    const curr = stack.pop()
+    if (curr != null) {
+      stack.push(curr.left, curr.right)
+    }
+  }
+  return
+}
+// #endregion
