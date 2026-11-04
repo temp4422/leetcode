@@ -10667,3 +10667,26 @@ var rangeSumBST = function (root, low, high) {
 }
 // prettier-ignore
 // testFunction(rangeSumBST).input(arrayToBinaryTree([10,5,15,3,7,null,18]), 7, 15).output(32) //?
+
+// 1290. Convert Binary Number in a Linked List to Integer, Easy
+/**
+ * Definition for singly-linked list.
+ * function ListNode(val, next) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.next = (next===undefined ? null : next)
+ * }
+ */
+/**
+ * @param {ListNode} head
+ * @return {number}
+ */
+var getDecimalValue = function (head) {
+  let numberString = ''
+  while (head) {
+    numberString += head.val
+    head = head.next
+  }
+  return parseInt(numberString, 2)
+}
+// prettier-ignore
+// testFunction(getDecimalValue).input(arrayToLinkedList([1,0,1])).output(5) //?
