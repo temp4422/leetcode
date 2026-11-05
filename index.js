@@ -10690,3 +10690,39 @@ var getDecimalValue = function (head) {
 }
 // prettier-ignore
 // testFunction(getDecimalValue).input(arrayToLinkedList([1,0,1])).output(5) //?
+
+// 1379. Find a Corresponding Node of a Binary Tree in a Clone of That Tree, Easy
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val) {
+ *     this.val = val;
+ *     this.left = this.right = null;
+ * }
+ */
+/**
+ * @param {TreeNode} original
+ * @param {TreeNode} cloned
+ * @param {TreeNode} target
+ * @return {TreeNode}
+ */
+var getTargetCopy = function (original, cloned, target) {
+  const stack = [[original, cloned]]
+
+  while (stack.length) {
+    const [currOriginal, currCloned] = stack.pop()
+
+    if (currOriginal === target) return currCloned
+
+    if (currOriginal.left) {
+      stack.push([currOriginal.left, currCloned.left])
+    }
+
+    if (currOriginal.right) {
+      stack.push([currOriginal.right, currCloned.right])
+    }
+  }
+
+  return null
+}
+// prettier-ignore
+// testFunction(getTargetCopy).input(arrayToBinaryTree([7, 4, 3, null, null, 6, 19]), 3).output(arrayToBinaryTree(3)) //?
