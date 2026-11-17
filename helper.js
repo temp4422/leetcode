@@ -34,15 +34,13 @@ export function testFunction(funtionToTest) {
 }
 // #endregion
 
-// #region Create single node from value
+// #region Array to Linked List converter
 // LeetCode Definition for singly-linked list
 export function ListNode(val, next) {
   this.val = val === undefined ? 0 : val
   this.next = next === undefined ? null : next
 }
-// #endregion
 
-// #region Array to Linked list converter
 // JS doesn't have many use cases because natively implemented ways of handling collections https://www.raulmelo.me/en/blog/data-structure-with-javascript-linked-list
 // From array [1, 2, 3] to linked list with nodes: {val: 1, next: {val: 2, next: {val: 3, next: null}}}
 /*
@@ -83,14 +81,14 @@ export function arrayToLinkedList(array) {
 }
 // #endregion
 
-// #region Array to Binary tree converter
+// #region Array to Binary Tree converter
 // LeetCode  definition for a binary tree node
 export function TreeNode(val, left, right) {
   this.val = val === undefined ? 0 : val
   this.left = left === undefined ? null : left
   this.right = right === undefined ? null : right
 }
-// Generated with Bard AI https://bard.google.com/chat/e653f234e0874958
+
 // Assuming a level-order (breadth-first) arrangement of values in the array:
 export function arrayToBinaryTree(array) {
   if (!array.length) return null
@@ -115,6 +113,40 @@ export function arrayToBinaryTree(array) {
       queue.push(current.right)
     }
     i++
+  }
+
+  return root
+}
+// Generated with Bard AI https://bard.google.com/chat/e653f234e0874958
+// #endregion
+
+// #region Array to N-ary Tree converter
+
+// Definition for a N-ary Node
+export function NTreeNode(val, children) {
+  this.val = val
+  this.children = children
+}
+
+export function arrayToNTree(arr) {
+  if (!arr.length) return null
+
+  const root = new NTreeNode(arr[0], [])
+  const queue = [root]
+  let head = 0
+  let i = 2 // Skip root's null separator
+
+  while (i < arr.length && head < queue.length) {
+    const parent = queue[head++]
+
+    while (i < arr.length && arr[i] !== null) {
+      const child = new NTreeNode(arr[i++], [])
+
+      parent.children.push(child)
+      queue.push(child)
+    }
+
+    i++ // Skip separator
   }
 
   return root

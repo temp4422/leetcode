@@ -1,7 +1,15 @@
 'use strict'
 
 // My helper functions, speed up debugging
-import { testFunction, arrayToLinkedList, arrayToBinaryTree, TreeNode, ListNode } from './helper.js'
+import {
+  testFunction,
+  arrayToLinkedList,
+  arrayToBinaryTree,
+  arrayToNTree,
+  ListNode,
+  TreeNode,
+  NTreeNode,
+} from './helper.js'
 
 // 1306. Jump Game III, Medium
 // Array, Depth-first search, Breadth-first search
@@ -10726,3 +10734,32 @@ var getTargetCopy = function (original, cloned, target) {
 }
 // prettier-ignore
 // testFunction(getTargetCopy).input(arrayToBinaryTree([7, 4, 3, null, null, 6, 19]), 3).output(arrayToBinaryTree(3)) //?
+
+// 590. N-ary Tree Postorder Traversal, Easy
+/**
+ * // Definition for a _Node.
+ * function _Node(val,children) {
+ *    this.val = val;
+ *    this.children = children;
+ * };
+ */
+/**
+ * @param {_Node|null} root
+ * @return {number[]}
+ */
+var postorder = function (root) {
+  if (!root) return []
+
+  const postorderTraversalValues = []
+  const stack = [root]
+
+  while (stack.length) {
+    const current = stack.pop()
+    if (current) postorderTraversalValues.push(current.val)
+    if (current.children) stack.push(...current.children)
+  }
+
+  return postorderTraversalValues.reverse()
+}
+// prettier-ignore
+// testFunction(postorder).input(arrayToNTree([1, null, 3, 2, 4, null, 5, 6])).output([5, 6, 3, 2, 4, 1]) //?
