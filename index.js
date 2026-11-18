@@ -10763,3 +10763,33 @@ var postorder = function (root) {
 }
 // prettier-ignore
 // testFunction(postorder).input(arrayToNTree([1, null, 3, 2, 4, null, 5, 6])).output([5, 6, 3, 2, 4, 1]) //?
+
+// 589. N-ary Tree Preorder Traversal, Easy
+/**
+ * // Definition for a _Node.
+ * function _Node(val, children) {
+ *    this.val = val;
+ *    this.children = children;
+ * };
+ */
+
+/**
+ * @param {_Node|null} root
+ * @return {number[]}
+ */
+var preorder = function (root) {
+  if (!root) return []
+
+  const preorderTraversalValues = []
+  const stack = [root]
+
+  while (stack.length) {
+    const current = stack.pop()
+    if (current) preorderTraversalValues.push(current.val)
+    if (current.children) stack.push(...current.children.reverse())
+  }
+
+  return preorderTraversalValues //?
+}
+// prettier-ignore
+// testFunction(preorder).input(arrayToNTree([1,null,3,2,4,null,5,6])).output([1,3,5,6,2,4]) //?
