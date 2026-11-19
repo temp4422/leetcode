@@ -10793,3 +10793,36 @@ var preorder = function (root) {
 }
 // prettier-ignore
 // testFunction(preorder).input(arrayToNTree([1,null,3,2,4,null,5,6])).output([1,3,5,6,2,4]) //?
+
+// 203. Remove Linked List Elements, Easy
+/**
+ * Definition for singly-linked list.
+ * function ListNode(val, next) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.next = (next===undefined ? null : next)
+ * }
+ */
+/**
+ * @param {ListNode} head
+ * @param {number} val
+ * @return {ListNode}
+ */
+var removeElements = function (head, val) {
+  if (!head) return head
+
+  const dummy = new ListNode(0, head)
+  let current = dummy
+
+  while (current.next) {
+    if (current.next.val == val) current.next = current.next.next
+    else current = current.next
+  }
+
+  return dummy.next
+}
+// prettier-ignore
+// testFunction(removeElements).input(arrayToLinkedList([1,2,6,3,4,5,6]), 6).output(arrayToLinkedList([1,2,3,4,5])) //?
+// prettier-ignore
+// testFunction(removeElements).input(arrayToLinkedList([7,7,7,7]), 7).output(arrayToLinkedList([])) //?
+// prettier-ignore
+// testFunction(removeElements).input(arrayToLinkedList([1,2]), 1).output(arrayToLinkedList([2])) //?
