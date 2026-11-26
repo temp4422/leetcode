@@ -10826,3 +10826,42 @@ var removeElements = function (head, val) {
 // testFunction(removeElements).input(arrayToLinkedList([7,7,7,7]), 7).output(arrayToLinkedList([])) //?
 // prettier-ignore
 // testFunction(removeElements).input(arrayToLinkedList([1,2]), 1).output(arrayToLinkedList([2])) //?
+
+// 257. Binary Tree Paths, Easy
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {TreeNode} root
+ * @return {string[]}
+ */
+var binaryTreePaths = function (root) {
+  if (!root) return []
+
+  const stack = [{ node: root, path: String(root.val) }]
+  const paths = []
+
+  while (stack.length) {
+    const { node: currentNode, path: currentPath } = stack.pop()
+
+    if (!currentNode.right && !currentNode.left) {
+      paths.push(currentPath)
+      continue
+    }
+    if (currentNode.right) {
+      stack.push({ node: currentNode.right, path: `${currentPath}->${currentNode.right.val}` })
+    }
+    if (currentNode.left) {
+      stack.push({ node: currentNode.left, path: `${currentPath}->${currentNode.left.val}` })
+    }
+  }
+
+  return paths
+}
+// prettier-ignore
+// testFunction(binaryTreePaths).input(arrayToBinaryTree([1,2,3,null,5])).output(["1->2->5","1->3"]) //?
