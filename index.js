@@ -10865,3 +10865,38 @@ var binaryTreePaths = function (root) {
 }
 // prettier-ignore
 // testFunction(binaryTreePaths).input(arrayToBinaryTree([1,2,3,null,5])).output(["1->2->5","1->3"]) //?
+
+// 404. Sum of Left Leaves, Easy
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {TreeNode} root
+ * @return {number}
+ */
+var sumOfLeftLeaves = function (root) {
+  if (!root) return false
+  const stack = [{ node: root, side: null }]
+  let sum = 0
+
+  while (stack.length) {
+    const { node, side } = stack.pop()
+
+    if (!node.right && !node.left) {
+      if (side == 'left') sum += node.val
+      continue
+    }
+
+    if (node.right) stack.push({ node: node.right, side: 'right' })
+    if (node.left) stack.push({ node: node.left, side: 'left' })
+  }
+
+  return sum
+}
+// prettier-ignore
+// testFunction(sumOfLeftLeaves).input(arrayToBinaryTree([3, 9, 20, null, null, 15, 7])).output(24) //?
