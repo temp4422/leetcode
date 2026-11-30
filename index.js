@@ -10900,3 +10900,38 @@ var sumOfLeftLeaves = function (root) {
 }
 // prettier-ignore
 // testFunction(sumOfLeftLeaves).input(arrayToBinaryTree([3, 9, 20, null, null, 15, 7])).output(24) //?
+
+// 559. Maximum Depth of N-ary Tree, Easy
+/**
+ * // Definition for a _Node.
+ * function _Node(val,children) {
+ *    this.val = val === undefined ? null : val;
+ *    this.children = children === undefined ? null : children;
+ * };
+ */
+/**
+ * @param {_Node|null} root
+ * @return {number}
+ */
+var maxDepth = function (root) {
+  if (!root) return 0
+
+  root.depth = 1 // set new property inside node object
+  const stack = [root]
+  let maxDepth = 0
+
+  while (stack.length) {
+    let node = stack.pop()
+    let currentDepth = node.depth
+    maxDepth = Math.max(maxDepth, currentDepth)
+
+    if (node.children) {
+      node.children.forEach((node) => (node.depth = currentDepth + 1))
+      stack.push(...node.children)
+    }
+  }
+
+  return maxDepth
+}
+// prettier-ignore
+// testFunction(maxDepth).input(arrayToNTree([1,null,3,2,4,null,5,6])).output(3) //?
