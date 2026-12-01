@@ -10935,3 +10935,33 @@ var maxDepth = function (root) {
 }
 // prettier-ignore
 // testFunction(maxDepth).input(arrayToNTree([1,null,3,2,4,null,5,6])).output(3) //?
+
+// 700. Search in a Binary Search Tree, Easy
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {TreeNode} root
+ * @param {number} val
+ * @return {TreeNode}
+ */
+var searchBST = function (root, val) {
+  if (!root) return null
+
+  const stack = [root]
+  while (stack.length) {
+    const node = stack.pop()
+
+    if (node.val === val) return node
+    if (node.right) stack.push(node.right)
+    if (node.left) stack.push(node.left)
+  }
+  return null
+}
+// prettier-ignore
+// testFunction(searchBST).input(arrayToBinaryTree([4, 2, 7, 1, 3]), 2).output(arrayToBinaryTree([2, 1, 3])) //?
