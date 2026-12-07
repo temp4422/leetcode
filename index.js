@@ -10965,3 +10965,47 @@ var searchBST = function (root, val) {
 }
 // prettier-ignore
 // testFunction(searchBST).input(arrayToBinaryTree([4, 2, 7, 1, 3]), 2).output(arrayToBinaryTree([2, 1, 3])) //?
+
+// 617. Merge Two Binary Trees, Easy
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {TreeNode} root1
+ * @param {TreeNode} root2
+ * @return {TreeNode}
+ */
+var mergeTrees = function (root1, root2) {
+  if (!root1 && !root2) return null
+
+  const newRoot = new TreeNode()
+  const stack = [{ newRoot, root1, root2 }]
+
+  while (stack.length > 0) {
+    const { newRoot, root1, root2 } = stack.pop()
+
+    newRoot.val = (root1?.val ?? 0) + (root2?.val ?? 0) // Set val to either 0 or some value
+
+    // Check left node
+    if (root1?.left || root2?.left) {
+      newRoot.left = new TreeNode()
+      stack.push({ newRoot: newRoot.left, root1: root1?.left || null, root2: root2?.left || null })
+    }
+
+    // Check right node
+    if (root1?.right || root2?.right) {
+      newRoot.right = new TreeNode()
+      // prettier-ignore
+      stack.push({ newRoot: newRoot.right, root1: root1?.right || null, root2: root2?.right || null })
+    }
+  }
+
+  return newRoot
+}
+// prettier-ignore
+// testFunction(mergeTrees).input(arrayToBinaryTree([1,3,2,5]), arrayToBinaryTree([2,1,3,null,4,null,7])).output(arrayToBinaryTree([3,4,5,5,4,null,7])) //?
