@@ -11009,3 +11009,75 @@ var mergeTrees = function (root1, root2) {
 }
 // prettier-ignore
 // testFunction(mergeTrees).input(arrayToBinaryTree([1,3,2,5]), arrayToBinaryTree([2,1,3,null,4,null,7])).output(arrayToBinaryTree([3,4,5,5,4,null,7])) //?
+
+// 637. Average of Levels in Binary Tree, Easy
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {TreeNode} root
+ * @return {number[]}
+ */
+var averageOfLevels = function (root) {
+  if (!root) return []
+
+  const queue = [{ node: root, level: 0 }]
+  const averageValue = []
+  let currentLevel = 0
+  let currentLevelSum = 0
+  let countLevel = 0
+
+  while (queue.length) {
+    let { node, level } = queue.shift()
+
+    if (currentLevel != level) {
+      averageValue.push(currentLevelSum / countLevel)
+      currentLevel++
+      currentLevelSum = 0
+      countLevel = 0
+    }
+
+    currentLevelSum += node.val
+    countLevel++
+
+    if (node.left) {
+      queue.push({ node: node.left, level: level + 1 })
+    }
+    if (node.right) {
+      queue.push({ node: node.right, level: level + 1 })
+    }
+  }
+
+  averageValue.push(currentLevelSum / countLevel) // last loop
+  return averageValue
+
+  // Alternative solution
+  // https://leetcode.com/problems/average-of-levels-in-binary-tree/solutions/6894465/using-bfs-easiest-solution-and-code-java-h5ex
+
+  // if (!root) return []
+  // const res = []
+  // const queue = [root]
+
+  // while (queue.length) {
+  //   const size = queue.length
+  //   let sum = 0
+
+  //   for (let i = 0; i < size; i++) {
+  //     const node = queue.shift()
+  //     sum += node.val
+  //     if (node.left) queue.push(node.left)
+  //     if (node.right) queue.push(node.right)
+  //   }
+
+  //   res.push(sum / size)
+  // }
+
+  // return res
+}
+// prettier-ignore
+// testFunction(averageOfLevels).input(arrayToBinaryTree([3,9,20,null,null,15,7])).output([3.00000,14.50000,11.00000]) //?
