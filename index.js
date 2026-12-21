@@ -11081,3 +11081,37 @@ var averageOfLevels = function (root) {
 }
 // prettier-ignore
 // testFunction(averageOfLevels).input(arrayToBinaryTree([3,9,20,null,null,15,7])).output([3.00000,14.50000,11.00000]) //?
+
+// 762. Prime Number of Set Bits in Binary Representation, Easy
+/**
+ * @param {number} left
+ * @param {number} right
+ * @return {number}
+ */
+var countPrimeSetBits = function (left, right) {
+  // Generate list of prime numbers in constraints: 1 <= left <= right <= 10^6
+  let max = Math.pow(10, 6).toString(2).length // upper limit filled with '1'
+  const primeNumbers = []
+  for (let n = 2; n <= max; n++) {
+    let isPrime = true
+    for (let d = 2; d < n; d++) {
+      if (n % d === 0) {
+        isPrime = false
+        break
+      }
+    }
+    if (isPrime) primeNumbers.push(n)
+  }
+  const primeNumbersSet = new Set(primeNumbers) // for faster lookup
+
+  // Check if number of set of bits is prime
+  let countPrime = 0
+  for (let i = left; i <= right; i++) {
+    let bits = i.toString(2).replaceAll('0', '').length
+    if (primeNumbersSet.has(bits)) countPrime++
+  }
+  return countPrime
+}
+// testFunction(countPrimeSetBits).input(6, 10).output(4) //?
+// testFunction(countPrimeSetBits).input(10, 15).output(5) //?
+// testFunction(countPrimeSetBits).input(289051, 294301).output(1465) //?
