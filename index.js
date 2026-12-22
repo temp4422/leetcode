@@ -11115,3 +11115,36 @@ var countPrimeSetBits = function (left, right) {
 // testFunction(countPrimeSetBits).input(6, 10).output(4) //?
 // testFunction(countPrimeSetBits).input(10, 15).output(5) //?
 // testFunction(countPrimeSetBits).input(289051, 294301).output(1465) //?
+
+// 1379. Find a Corresponding Node of a Binary Tree in a Clone of That Tree, Easy
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val) {
+ *     this.val = val;
+ *     this.left = this.right = null;
+ * }
+ */
+/**
+ * @param {TreeNode} original
+ * @param {TreeNode} cloned
+ * @param {TreeNode} target
+ * @return {TreeNode}
+ */
+var getTargetCopy = function (original, cloned, target) {
+  if (!original) return null
+
+  const stack = [[original, cloned]]
+
+  while (stack.length) {
+    const [original, clone] = stack.pop()
+
+    if (original === target) return clone
+
+    if (original.right) stack.push([original.right, clone.right])
+    if (original.left) stack.push([original.left, clone.left])
+  }
+
+  return null
+}
+// prettier-ignore
+// testFunction(getTargetCopy).input( arrayToBinaryTree([7,4,3,null,null,6,19]), arrayToBinaryTree([7,4,3,null,null,6,19]), arrayToBinaryTree(3)).output(arrayToBinaryTree(3)) //?
