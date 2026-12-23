@@ -11148,3 +11148,41 @@ var getTargetCopy = function (original, cloned, target) {
 }
 // prettier-ignore
 // testFunction(getTargetCopy).input( arrayToBinaryTree([7,4,3,null,null,6,19]), arrayToBinaryTree([7,4,3,null,null,6,19]), arrayToBinaryTree(3)).output(arrayToBinaryTree(3)) //?
+
+// 1022. Sum of Root To Leaf Binary Numbers, Easy
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {TreeNode} root
+ * @return {number}
+ */
+var sumRootToLeaf = function (root) {
+  if (!root) return null
+
+  const binarySum = []
+  const stack = [{ node: root, sum: root.val.toString() }]
+
+  while (stack.length) {
+    const { node, sum } = stack.pop()
+
+    if (!node.left && !node.right) {
+      binarySum.push(sum)
+      continue
+    }
+
+    if (node.left) stack.push({ node: node.left, sum: sum + node.left.val })
+    if (node.right) stack.push({ node: node.right, sum: sum + node.right.val })
+  }
+
+  const totalSum = binarySum.reduce((a, b) => a + parseInt(b, 2), 0)
+
+  return totalSum
+}
+// prettier-ignore
+// testFunction(sumRootToLeaf).input(arrayToBinaryTree([1, 0, 1, 0, 1, 0, 1])).output(22) //?
