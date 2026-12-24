@@ -11186,3 +11186,30 @@ var sumRootToLeaf = function (root) {
 }
 // prettier-ignore
 // testFunction(sumRootToLeaf).input(arrayToBinaryTree([1, 0, 1, 0, 1, 0, 1])).output(22) //?
+
+// 2220. Minimum Bit Flips to Convert Number, Easy
+/**
+ * @param {number} start
+ * @param {number} goal
+ * @return {number}
+ */
+var minBitFlips = function (start, goal) {
+  let startBinary = start.toString(2)
+  let goalBinary = goal.toString(2)
+  let countFlips = 0
+
+  while (startBinary.length > goalBinary.length) {
+    goalBinary = '0' + goalBinary
+  }
+  while (startBinary.length < goalBinary.length) {
+    startBinary = '0' + startBinary
+  }
+
+  for (let i = 0; i < startBinary.length; i++) {
+    if (startBinary[i] != goalBinary[i]) countFlips++
+  }
+  return countFlips
+}
+// testFunction(minBitFlips).input(10, 7).output(3) //?
+// testFunction(minBitFlips).input(3, 4).output(3) //?
+// testFunction(minBitFlips).input(99, 29).output(6) //?
