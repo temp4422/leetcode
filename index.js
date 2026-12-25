@@ -11213,3 +11213,27 @@ var minBitFlips = function (start, goal) {
 // testFunction(minBitFlips).input(10, 7).output(3) //?
 // testFunction(minBitFlips).input(3, 4).output(3) //?
 // testFunction(minBitFlips).input(99, 29).output(6) //?
+
+// 2194. Cells in a Range on an Excel Sheet, Easy
+/**
+ * @param {string} s
+ * @return {string[]}
+ */
+var cellsInRange = function (s) {
+  // prettier-ignore
+  const alphabet = ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z']
+  const minRow = s[1]
+  const maxRow = s[4]
+  const minCol = alphabet.indexOf(s[0])
+  const maxCol = alphabet.indexOf(s[3])
+  const listOfCells = []
+
+  for (let j = minCol; j <= maxCol; j++) {
+    for (let i = minRow; i <= maxRow; i++) {
+      listOfCells.push(alphabet[j] + i)
+    }
+  }
+
+  return listOfCells
+}
+// testFunction(cellsInRange).input('K1:L2').output(['K1', 'K2', 'L1', 'L2']) //?
